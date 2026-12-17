@@ -2,36 +2,26 @@
 
 Describe the output you want in plain English. schema generates a prompt and a GBNF grammar you can test in your browser and save as an MCP tool or an OpenAI-compatible model.
 
+![The triage editor classifies a request to simplify GBNF grammars as a feature request and returns valid JSON.](docs/schema.png)
+
 ## Quick start
 
-**schema currently requires a running [llama.cpp server](https://github.com/ggml-org/llama.cpp/tree/master/tools/server) (`llama-server`) to generate and run schemas.** We're working on supporting more backends for generating prompts and grammars. We hope other inference engines and provides will work to support grammar constrained generation. 
-
-Clone the repository:
+With **Podman** installed, run:
 
 ```bash
 git clone https://github.com/anthropocentric-innovation/schema.git
 cd schema
+podman build -t schema .
+podman run -p 127.0.0.1:8000:8000 -v schema-data:/data schema
 ```
 
-Run with **Podman**:
+Open [schema](http://127.0.0.1:8000). The `schema-data` volume keeps your schemas and settings across container replacements and upgrades. Use the same `-v schema-data:/data` flag each time.
 
-```bash
-mkdir -p "$HOME/.schema"
-podman build --format docker -f Containerfile -t schema .
-podman run --rm --userns=keep-id -p 127.0.0.1:8000:8000 -v "$HOME/.schema:/data:Z" schema
-```
+For **Docker**, use `docker build -f Containerfile -t schema .` and replace `podman run` with `docker run`.
 
-Or with **Docker**:
+**Generating and running schemas currently requires a [llama.cpp server](https://github.com/ggml-org/llama.cpp/tree/master/tools/server).** We're working on more backends for generating prompts and grammars.
 
-```bash
-mkdir -p "$HOME/.schema"
-docker build -f Containerfile -t schema .
-docker run --rm --user "$(id -u):$(id -g)" -p 127.0.0.1:8000:8000 -v "$HOME/.schema:/data:Z" schema
-```
-
-schema saves your schemas and settings in `~/.schema/config.yaml`.
-
-Open [schema](http://127.0.0.1:8000) and set the `local` backend to your llama.cpp server URL (without `/v1`). If llama.cpp runs on your host, use `http://host.containers.internal:8080` for Podman or `http://host.docker.internal:8080` for Docker. On Linux, add `--add-host=host.docker.internal:host-gateway` after `docker run`.
+Set the `local` backend to your server URL without `/v1`. For a server running on your computer, use `http://host.containers.internal:8080` with Podman or `http://host.docker.internal:8080` with Docker.
 
 Select your model and try `triage`, or describe your own task and click **Generate**.
 

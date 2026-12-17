@@ -1,0 +1,17 @@
+backends:
+  local:
+    url: http://127.0.0.1:8080
+    default_model: local-model
+
+schemas:
+  triage:
+    backend: local
+    model: local-model
+    description: Classify a software issue as a bug, a feature request, or a question.
+    prompt: >-
+      Classify the user's issue. Choose bug for broken behavior, feature for a
+      requested change, or question for help using the software. Return only
+      a JSON object with a single field named label.
+    grammar: |
+      root ::= "{\"label\":\"" label "\"}"
+      label ::= "bug" | "feature" | "question"

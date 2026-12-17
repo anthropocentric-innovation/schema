@@ -1,0 +1,37 @@
+# Local configuration, saved examples and model weights
+.env
+.env.*
+!.env.example
+!.env.template
+/backend/config.yaml
+/backend/config.yaml.*
+!/backend/config.yaml.default
+/data/
+*.gguf
+
+# Editor dependencies and build output
+node_modules/
+/dist/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# Python environments, bytecode and tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+
+# Local editor and OS files
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db

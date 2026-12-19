@@ -34,8 +34,11 @@ jobs:
       - name: Check first startup
         run: |
           docker run -d --name schema -p 127.0.0.1:8000:8000 -v schema-data:/data "$IMAGE:sha-$GITHUB_SHA"
-          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/v1/models
-          curl -fsS http://127.0.0.1:8000/ -o /dev/null
+          trap 'docker logs schema' ERR
+          # Docker can reset connections while Uvicorn is still starting.
+          curl --retry 30 --retry-all-errors --retry-delay 1 --retry-max-time 30 --max-time 5 \
+            -fsS http://127.0.0.1:8000/v1/models -o /dev/null
+          curl --max-time 5 -fsS http://127.0.0.1:8000/ -o /dev/null
 
       - name: Publish to GitHub Container Registry
         env:

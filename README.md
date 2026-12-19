@@ -6,7 +6,15 @@ Describe the output you want in plain English. schema generates a prompt and a G
 
 ## Quick start
 
-With **Podman** installed, run:
+Run the prebuilt Linux x86-64 image with **Podman** or **Docker** (replace `podman` with `docker`):
+
+```bash
+podman run --rm --pull=always -p 127.0.0.1:8000:8000 -v schema-data:/data \
+  ghcr.io/anthropocentric-innovation/schema:latest
+```
+
+<details>
+<summary>Build from source instead</summary>
 
 ```bash
 git clone https://github.com/anthropocentric-innovation/schema.git
@@ -15,9 +23,11 @@ podman build -t schema .
 podman run -p 127.0.0.1:8000:8000 -v schema-data:/data schema
 ```
 
-Open [schema](http://127.0.0.1:8000). The `schema-data` volume keeps your schemas and settings across container replacements and upgrades. Use the same `-v schema-data:/data` flag each time.
-
 For **Docker**, use `docker build -f Containerfile -t schema .` and replace `podman run` with `docker run`.
+
+</details>
+
+Open [schema](http://127.0.0.1:8000). The `schema-data` volume keeps your schemas and settings across container replacements and upgrades. Use the same `-v schema-data:/data` flag each time.
 
 **Generating and running schemas currently requires a [llama.cpp server](https://github.com/ggml-org/llama.cpp/tree/master/tools/server).** We're working on more backends for generating prompts and grammars.
 
